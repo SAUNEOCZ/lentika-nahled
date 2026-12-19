@@ -316,3 +316,51 @@ document.querySelectorAll('.gal').forEach(g => g.addEventListener('keydown', e =
  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); g.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * g.firstElementChild.offsetWidth, behavior: reduce ? 'auto' : 'smooth' }); }
 }));
 }
+
+/* ---------- galerie: fotky na kliknutí ---------- */
+(() => {
+ const pics = [...document.querySelectorAll('.gal img, .shot img, img.pic, .portrait img, .lensbox img, .door img')].filter(i => !i.closest('a'));
+ if (!pics.length) return;
+ const dlg = document.createElement('dialog');
+ dlg.className = 'lbox';
+ dlg.setAttribute('aria-label', 'Galerie fotek');
+ dlg.innerHTML = '<figure><img alt=""><figcaption><span class="cap"></span><span class="num"></span></figcaption></figure>' +
+  '<button type="button" class="lb-x" aria-label="Zavřít galerii">×</button>' +
+  '<button type="button" class="lb-p" aria-label="Předchozí fotka">←</button>' +
+  '<button type="button" class="lb-n" aria-label="Další fotka">→</button>';
+ document.body.appendChild(dlg);
+ const im = dlg.querySelector('img'), cap = dlg.querySelector('.cap'), num = dlg.querySelector('.num');
+ let i = 0, opener = null;
+ function show(k, dir) {
+  i = (k + pics.length) % pics.length;
+  const p = pics[i];
+  im.classList.remove('in', 'fromL', 'fromR'); void im.offsetWidth;
+  im.src = p.currentSrc || p.src; im.alt = p.alt;
+  im.classList.add('in', dir < 0 ? 'fromL' : dir > 0 ? 'fromR' : 'zoom');
+  cap.textContent = p.alt; num.textContent = (i + 1) + ' / ' + pics.length;
+  [i - 1, i + 1].forEach(n => { const q = pics[(n + pics.length) % pics.length]; const pre = new Image(); pre.src = q.currentSrc || q.src; });
+ }
+ function open(k) { opener = document.activeElement; show(k, 0); dlg.showModal(); document.documentElement.classList.add('lb-open'); }
+ function close() { dlg.close(); }
+ dlg.addEventListener('close', () => { document.documentElement.classList.remove('lb-open'); opener && opener.focus && opener.focus(); });
+ pics.forEach((p, k) => {
+  p.classList.add('zoomable'); p.tabIndex = 0; p.setAttribute('role', 'button');
+  p.setAttribute('aria-label', 'Zvětšit fotku: ' + p.alt);
+  p.addEventListener('click', () => open(k));
+  p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(k); } });
+ });
+ dlg.querySelector('.lb-x').onclick = close;
+ dlg.querySelector('.lb-p').onclick = () => show(i - 1, -1);
+ dlg.querySelector('.lb-n').onclick = () => show(i + 1, 1);
+ dlg.addEventListener('click', e => { if (e.target === dlg || e.target.tagName === 'FIGURE') close(); });
+ dlg.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1, -1); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1, 1); }
+ });
+ let sx = null, sy = 0;
+ dlg.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
+ dlg.addEventListener('pointerup', e => {
+  if (sx === null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(i + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+ });
+})();
