@@ -394,3 +394,10 @@ html.lb-open{overflow:hidden}
 .lbox .lb-n{right:clamp(10px,2vw,28px);top:50%;translate:0 -50%}
 @media(max-width:700px){.lbox .lb-p,.lbox .lb-n{top:auto;bottom:18px;translate:none}.lbox figure{padding:64px 12px 90px}.lbox img{max-height:calc(100dvh - 200px)}}
 @media (prefers-reduced-motion:reduce){.lbox img.zoom,.lbox img.fromR,.lbox img.fromL,.lbox[open]{animation:none}}
+
+/* mobil: světla v pozadí jemnější, text musí být vždy čitelný */
+@media(max-width:700px){
+ .bokeh:not(.dark)::before{opacity:light-dark(.26,.3);filter:blur(44px)}
+ .bokeh.pk:not(.dark){--bk:radial-gradient(circle at 100% 4%,#C3007A 0 120px,transparent 121px),radial-gradient(circle at 0% 98%,#68A7DD 0 90px,transparent 91px),radial-gradient(circle at 100% 60%,#E6B041 0 60px,transparent 61px),radial-gradient(circle at 0% 46%,#C3007A 0 50px,transparent 51px)}
+ .bokeh.bl:not(.dark){--bk:radial-gradient(circle at 100% 4%,#68A7DD 0 120px,transparent 121px),radial-gradient(circle at 0% 98%,#A0BF38 0 80px,transparent 81px),radial-gradient(circle at 100% 60%,#C3007A 0 50px,transparent 51px),radial-gradient(circle at 0% 46%,#68A7DD 0 50px,transparent 51px)}
+}
