@@ -401,3 +401,12 @@ html.lb-open{overflow:hidden}
  .bokeh.pk:not(.dark){--bk:radial-gradient(circle at 100% 4%,#C3007A 0 120px,transparent 121px),radial-gradient(circle at 0% 98%,#68A7DD 0 90px,transparent 91px),radial-gradient(circle at 100% 60%,#E6B041 0 60px,transparent 61px),radial-gradient(circle at 0% 46%,#C3007A 0 50px,transparent 51px)}
  .bokeh.bl:not(.dark){--bk:radial-gradient(circle at 100% 4%,#68A7DD 0 120px,transparent 121px),radial-gradient(circle at 0% 98%,#A0BF38 0 80px,transparent 81px),radial-gradient(circle at 100% 60%,#C3007A 0 50px,transparent 51px),radial-gradient(circle at 0% 46%,#68A7DD 0 50px,transparent 51px)}
 }
+
+/* recept od jiného lékaře – zvýrazněný pruh */
+.rx{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,2.4vw,28px);align-items:center;margin-top:clamp(20px,3vw,32px);padding:clamp(18px,2.6vw,28px) clamp(18px,3vw,34px);border-radius:26px;background:linear-gradient(120deg,color-mix(in srgb,var(--blue) 16%,#fff),color-mix(in srgb,var(--green) 12%,#fff));box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--blue) 40%,transparent),0 24px 50px -32px rgba(0,58,80,.45)}
+.rx-ic{width:clamp(52px,6vw,68px);height:auto;color:var(--blueink);rotate:-6deg}
+.rx b{display:block;font:700 clamp(1.25rem,2.2vw,1.5rem)/1.2 var(--head);color:var(--ink);margin-bottom:.3em}
+.rx span{color:var(--ink);opacity:.85}
+@media(max-width:700px){.rx{grid-template-columns:minmax(0,1fr);gap:12px}.rx-ic{width:48px}.rx .btn{justify-self:start}}
+.parcel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.parcel{min-height:360px;box-shadow:0 34px 70px -30px rgba(0,0,0,.6)}
