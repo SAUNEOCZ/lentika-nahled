@@ -135,7 +135,7 @@ footer{padding-bottom:84px}
 .journey{color:#fff}
 .journey h2{color:#fff;max-width:18ch}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(24px,3vw,44px);list-style:none;padding:0;position:relative}
-.steps::before{content:"";position:absolute;top:38px;left:20px;right:20px;height:3px;background:linear-gradient(90deg,var(--pink),var(--blue));border-radius:3px}
+.steps::before{content:"";position:absolute;top:21.5px;left:17px;right:calc((100% - 60px)/4 - 17px);height:3px;background:linear-gradient(90deg,var(--pink),var(--blue));border-radius:3px}
 .steps li{position:relative;padding-top:72px}
 .steps .jd{top:6px;left:0;box-shadow:0 0 0 6px var(--navy)}
 .steps b{display:block;font:600 1.4375rem var(--head);margin-bottom:.3em}
