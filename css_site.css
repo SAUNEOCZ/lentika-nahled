@@ -408,5 +408,5 @@ html.lb-open{overflow:hidden}
 .rx b{display:block;font:700 clamp(1.25rem,2.2vw,1.5rem)/1.2 var(--head);color:var(--ink);margin-bottom:.3em}
 .rx span{color:var(--ink);opacity:.85}
 @media(max-width:700px){.rx{grid-template-columns:minmax(0,1fr);gap:12px}.rx-ic{width:48px}.rx .btn{justify-self:start}}
-.parcel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
-.parcel{min-height:360px;box-shadow:0 34px 70px -30px rgba(0,0,0,.6)}
+.parcel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.parcel{min-height:0;aspect-ratio:4/3;align-self:center;box-shadow:0 34px 70px -30px rgba(0,0,0,.6)}
